@@ -1,0 +1,14 @@
+node_modules/
+.qa/*
+!.qa/reviews.jsonl
+dist/
+*.log
+.DS_Store
+demo/frames/
+examples/*/.qa/
+.env
+.env.local
+examples/robotestai/node_modules/
+examples/robotestai/test-results/
+examples/robotestai/reports/
+examples/robotestai/.qa/

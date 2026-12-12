@@ -1,0 +1,73 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Generated files are in sync with src/
+        run: node tools/build.mjs --check
+
+      - name: Every layout matches its vendor schema
+        run: node tools/verify.mjs --no-cli
+
+      - name: The code follows docs/20-code-standard.md
+        run: node tools/check-code.mjs
+
+      - name: The instructions follow docs/21-instruction-style.md
+        run: node tools/check-instructions.mjs
+
+      - name: Harness, build and audit tests
+        run: node --test "tests/**/*.test.mjs"
+
+      - name: The strong suite keeps its trust score
+        run: >
+          node harness/cli.mjs audit --cwd examples/bookstore-api
+          --suite "node --test tests/strong.test.mjs"
+          --mutations examples/bookstore-api/mutations.json --min 0.9
+
+      - name: The weak suite is still caught being decorative
+        run: >
+          node harness/cli.mjs audit --cwd examples/bookstore-api
+          --suite "node --test tests/weak.test.mjs"
+          --mutations examples/bookstore-api/mutations.json --min 0.0 --json
+          > weak.json && node -e "const r=require('./weak.json');if(r.trust>0.2)process.exit(1)"
+
+  docs:
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Pages serves the folder that is committed, so the check is that it is current.
+      - name: The committed site matches docs/
+        run: |
+          node tools/site.mjs
+          git diff --exit-code -- site
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4

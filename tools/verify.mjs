@@ -6,7 +6,7 @@
 //   node tools/verify.mjs --no-cli schema checks only
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { parseFrontmatter, read, parseJsonFile, loadSource, repoRoot } from './lib.mjs';
 import { syncBadges } from './badges.mjs';
 import { checkClaims, checkStatedNumbers } from './claims.mjs';
@@ -219,6 +219,49 @@ ok('parity', 'skills', 'claude and .agents copies identical');
   names.problems.length
     ? names.problems.forEach((p) => bad('repo', 'reserved names', p))
     : ok('repo', 'reserved names', `${names.terms} names and phrases from the framework this repo was built after, none of them in ${names.files} files`);
+}
+
+// ---------- images a reader actually sees ----------
+// GitHub renders an SVG referenced from markdown, and does not render one inside a raw HTML
+// <img>: that is why the hero at the top of the README showed a broken box. Every image the
+// README and the docs point at has to exist, and no HTML image may be an SVG.
+{
+  const { readdirSync } = await import('node:fs');
+  const files = ['README.md', ...readdirSync(join(root, 'docs')).filter((f) => f.endsWith('.md')).map((f) => `docs/${f}`)];
+  const offenders = [];
+  for (const file of files) {
+    const text = read(file, join(root, file));
+    const refs = [
+      ...[...text.matchAll(/!\[[^\]]*\]\(([^)\s]+)/g)].map((m) => ({ src: m[1], html: false })),
+      ...[...text.matchAll(/<img[^>]*\ssrc="([^"]+)"/g)].map((m) => ({ src: m[1], html: true })),
+      ...[...text.matchAll(/<source[^>]*\ssrcset="([^"]+)"/g)].map((m) => ({ src: m[1], html: true })),
+    ];
+    for (const { src, html } of refs) {
+      if (/^https?:/.test(src)) continue;
+      if (!existsSync(join(root, dirname(file), src))) { offenders.push(`${file}: ${src} does not exist`); continue; }
+      if (html && src.endsWith('.svg')) offenders.push(`${file}: ${src} is an SVG inside HTML, which GitHub will not render`);
+    }
+  }
+  offenders.length
+    ? offenders.forEach((o) => bad('repo', 'images', o))
+    : ok('repo', 'images', 'every image the README and docs point at exists, and none is an SVG inside HTML');
+}
+
+// ---------- brand rasters are all registered and all present ----------
+// Every PNG here is generated from an SVG by `npm run brand:png`, which needs a browser and is
+// therefore run by hand and committed. The registry in sizes.json is the contract: a raster
+// nobody listed, or a listed raster that is missing, fails.
+{
+  const dir = join(root, 'assets/brand');
+  const registry = JSON.parse(read(join(dir, 'sizes.json'))).sizes.map((s) => s.file);
+  const present = readdirSync(dir).filter((f) => f.endsWith('.png'));
+  const offenders = [
+    ...registry.filter((f) => !existsSync(join(dir, f))).map((f) => `${f} is listed in sizes.json and missing`),
+    ...present.filter((f) => !registry.includes(f)).map((f) => `${f} is in assets/brand and not in sizes.json`),
+  ];
+  offenders.length
+    ? offenders.forEach((o) => bad('repo', 'brand rasters', o))
+    : ok('repo', 'brand rasters', `${present.length} PNGs, every one generated from an SVG and registered in sizes.json`);
 }
 
 // ---------- README badges ----------

@@ -1,0 +1,1 @@
+{"id": "RV-mxjkwxc6-me8l", "at": "2026-12-11T22:50:13.062Z", "kind": "artifact", "artifact": "examples/stories/bookstore-order/cases.json", "sha": "ba7ea560682ea4e3", "verdict": "approved", "summary": "9 cases, every AC traced, oracles are the price list and the boundary rule", "findings": [], "by": "qa-reviewer", "author": "qa-story-analyst"}

@@ -64,6 +64,14 @@
       "plate": "#ffffff",
       "pad": 0,
       "use": "the social card (og:image); platforms do not accept SVG here"
+    },
+    {
+      "file": "lockup.png",
+      "size": "1760x352",
+      "src": "lockup.svg",
+      "plate": "transparent",
+      "pad": 0,
+      "use": "the README hero; GitHub will not draw an SVG inside an HTML img tag"
     }
   ]
 }

@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | `mark-dark.svg` | `npm run brand` | the mark with light ink, for any surface that is dark |
 | `mark-small.svg`, `mark-small-dark.svg` | `npm run brand` | the simplified drawing, used at 16 and 24 only |
-| `banner.svg` | `npm run brand` | the top of the README, 1200x240 |
+| `banner.svg` | `npm run brand` | a wide lockup, 1200x240, for slides and the site |
 | `og.svg` | `npm run brand` | the social card source, 1200x630 |
 | `sizes.json` | `npm run brand` | the PNG list below, with what each one is for |
 | `favicon-16.png`, `favicon-24.png` | `npm run brand:png` | browser tabs at 1x; the simplified drawing |
@@ -14,6 +14,7 @@
 | `apple-touch-icon.png` (180) | `npm run brand:png` | iOS home screen, opaque |
 | `icon-512.png`, `icon-1024.png` | `npm run brand:png` | PWA manifest, slides, store listings |
 | `og.png` (1200x630) | `npm run brand:png` | `og:image`; social platforms do not accept SVG |
+| `lockup.png` (1760x352) | `npm run brand:png` | the README hero; GitHub does not draw an SVG inside an HTML `img` tag |
 
 ## Swapping the mark
 
