@@ -23,6 +23,7 @@
     "harness",
     "tools",
     "src",
+    "content",
     "docs",
     "AGENTS.md",
     "CLAUDE.md",

@@ -15,7 +15,7 @@ node tools/verify.mjs   # add --cli checks when the CLIs are installed
 
 `npm run check` must pass with no API keys and no network.
 
-The code you add follows [docs/20-code-standard.md](docs/20-code-standard.md). `npm run code`
+The code you add follows [content/20-code-standard.md](content/20-code-standard.md). `npm run code`
 checks the parts a program can check; the rest is what a reviewer reads for. `npm run prose`
 fails on the writing tells the standard names: an em dash, a word that says nothing, a phrase
 that pads a claim.
@@ -28,7 +28,7 @@ test needs no README or docs edit and `npm run check` will not ask for one.
 ## Changing an agent
 
 Adding or removing an agent **does** need a docs edit: the count in `README.md` and
-`docs/09-pipeline.md`, and the core table in `README.md`. The build derives those numbers from
+`content/09-pipeline.md`, and the core table in `README.md`. The build derives those numbers from
 `src/agents/` and fails when a stated one disagrees with the tree. It checks the numbers that
 are written down; it never demands that a number exist, so prose can drop a count without
 breaking anything.
@@ -47,7 +47,7 @@ breaking anything.
 1. Cite the vendor documentation you are following, with the date.
 2. Add or update the schema check in `tools/verify.mjs`.
 3. Add a CLI check if the tool has an offline loader. If it does not, update the
-   "verified how" column in `docs/04-adapters.md` to say so.
+   "verified how" column in `content/04-adapters.md` to say so.
 
 An unverified adapter described as working is the worst thing this repo could ship.
 

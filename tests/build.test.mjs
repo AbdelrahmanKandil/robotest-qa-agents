@@ -55,7 +55,7 @@ test('a stated count that disagrees with the tree is caught', async () => {
   mkdirSync(join(dir, 'harness/commands'), { recursive: true });
   mkdirSync(join(dir, 'src/agents'), { recursive: true });
   mkdirSync(join(dir, 'src/skills'), { recursive: true });
-  mkdirSync(join(dir, 'docs'), { recursive: true });
+  mkdirSync(join(dir, 'content'), { recursive: true });
   for (const name of ['audit', 'run', 'review']) writeFileSync(join(dir, 'harness/commands', `${name}.mjs`), 'export {};\n');
   writeFileSync(join(dir, 'qa.config.json'), JSON.stringify({ targets: ['claude', 'codex'] }));
   writeFileSync(join(dir, 'README.md'), 'Then read the five commands, and the two CLIs behind them.\n');
@@ -78,18 +78,18 @@ test('a reserved name is caught in prose and in a path', async () => {
   const { tmpdir } = await import('node:os');
   const dir = mkdtempSync(join(tmpdir(), 'rqa-names-'));
   process.on('exit', () => rmSync(dir, { recursive: true, force: true }));
-  mkdirSync(join(dir, 'docs'), { recursive: true });
-  writeFileSync(join(dir, 'docs', 'ok.md'), 'A QA squad with a mutation audit.\n');
+  mkdirSync(join(dir, 'content'), { recursive: true });
+  writeFileSync(join(dir, 'content', 'ok.md'), 'A QA squad with a mutation audit.\n');
   assert.deepEqual(checkReservedNames(dir).problems, [], 'clean prose passes');
 
   // The fixture words are assembled at run time: the list this test proves is working would
   // otherwise match this file and fail the repo it is testing.
   const skill = ['workflow', 'profiles'].join('-');
   const product = ['speck', 'it'].join('');
-  writeFileSync(join(dir, 'docs', 'bad.md'), `The ${skill} are selected per task.\n`);
+  writeFileSync(join(dir, 'content', 'bad.md'), `The ${skill} are selected per task.\n`);
   assert.match(checkReservedNames(dir).problems.join('\n'), new RegExp(`bad\\.md:1: uses "${skill}"`));
 
-  rmSync(join(dir, 'docs', 'bad.md'));
+  rmSync(join(dir, 'content', 'bad.md'));
   mkdirSync(join(dir, product), { recursive: true });
   writeFileSync(join(dir, product, 'notes.md'), 'nothing here\n');
   assert.match(checkReservedNames(dir).problems.join('\n'), new RegExp(`the path itself uses "${product}"`));

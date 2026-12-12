@@ -18,8 +18,8 @@ const CLAIMS = [
   { file: 'README.md', re: /A QA team for AI coding agents: (\w+) core agents/, key: 'core' },
   { file: 'README.md', re: /\*\*Core pipeline, (\d+) agents\*\*/, key: 'core' },
   { file: 'README.md', re: /\*\*Framework specialists, (\d+) agents\*\*/, key: 'framework' },
-  { file: 'docs/09-pipeline.md', re: /\*\*Core \((\d+) agents\)\*\*/, key: 'core' },
-  { file: 'docs/09-pipeline.md', re: /\*\*Framework specialists \((\d+) agents\)\*\*/, key: 'framework' },
+  { file: 'content/09-pipeline.md', re: /\*\*Core \((\d+) agents\)\*\*/, key: 'core' },
+  { file: 'content/09-pipeline.md', re: /\*\*Framework specialists \((\d+) agents\)\*\*/, key: 'framework' },
 ];
 
 export function checkClaims(root) {
@@ -68,7 +68,8 @@ const TOTAL_PHRASINGS = [
 ];
 
 export function checkStatedNumbers(root, config) {
-  const files = ['README.md', 'site/index.html', ...readdirSync(join(root, 'docs')).filter((f) => f.endsWith('.md')).map((f) => `docs/${f}`)]
+  const sources = existsSync(join(root, 'content')) ? readdirSync(join(root, 'content')).filter((f) => f.endsWith('.md')) : [];
+  const files = ['README.md', 'docs/index.html', ...sources.map((f) => `content/${f}`)]
     .filter((f) => existsSync(join(root, f)));
   const problems = [];
   const seen = new Set();

@@ -15,7 +15,7 @@ node harness/cli.mjs security scan --kinds secrets,static,deps
 ```
 
 If a command here is wrong for this repo, fix it here first. Agents trust this file.
-The full list is in `docs/11-commands.md`.
+The full list is in `content/11-commands.md`.
 
 ## The team
 
@@ -119,7 +119,7 @@ The harness reads that block. Prose that is not in the block is not read by anyt
 
 `.githooks/pre-commit` refuses focused tests and stale generated files; `pre-push` refuses
 a trust score below the threshold. Tool hooks refuse dangerous shell commands and focused
-tests on edit. See `docs/12-hooks.md`.
+tests on edit. See `content/12-hooks.md`.
 
 ## Integrations
 

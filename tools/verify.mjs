@@ -227,7 +227,7 @@ ok('parity', 'skills', 'claude and .agents copies identical');
 // README and the docs point at has to exist, and no HTML image may be an SVG.
 {
   const { readdirSync } = await import('node:fs');
-  const files = ['README.md', ...readdirSync(join(root, 'docs')).filter((f) => f.endsWith('.md')).map((f) => `docs/${f}`)];
+  const files = ['README.md', ...readdirSync(join(root, 'content')).filter((f) => f.endsWith('.md')).map((f) => `content/${f}`)];
   const offenders = [];
   for (const file of files) {
     const text = read(file, join(root, file));

@@ -24,7 +24,7 @@ Install robotest-qa-agents (https://github.com/AbdelrahmanKandil/robotest-qa-age
 ```
 <!-- prompt:end -->
 
-The manual path, if you would rather drive it yourself: `node tools/install.mjs --to ../my-app`, then [the command reference](docs/11-commands.md). The one-liner only automates that.
+The manual path, if you would rather drive it yourself: `node tools/install.mjs --to ../my-app`, then [the command reference](content/11-commands.md). The one-liner only automates that.
 
 Or from a terminal, with nothing to paste into a model:
 
@@ -36,7 +36,7 @@ node tools/install.mjs --to ../my-app                       # the whole squad
 node tools/install.mjs --to ../my-app --frameworks playwright,api   # only your stack
 ```
 
-![The audit: two green suites, one that would notice the defect](docs/assets/audit-demo.gif)
+![The audit: two green suites, one that would notice the defect](assets/demo/audit-demo.gif)
 
 
 ## Does it measure anything?
@@ -71,9 +71,9 @@ node harness/cli.mjs run   --task qa/tasks/order.json --tool claude
 node harness/cli.mjs report --run .qa/<run>
 ```
 
-Every command, with flags and exit codes: [docs/11-commands.md](docs/11-commands.md).
+Every command, with flags and exit codes: [content/11-commands.md](content/11-commands.md).
 
-Every command, with flags and exit codes: [docs/11-commands.md](docs/11-commands.md).
+Every command, with flags and exit codes: [content/11-commands.md](content/11-commands.md).
 
 ## What you get
 **Core pipeline, 17 agents** (every repo):
@@ -115,11 +115,11 @@ the environment could not run the suite. BLOCKED is not a pass.
 Security is a set of kinds rather than one pass, and a kind with no installed scanner is a
 gap in the report rather than a clean result: `rqa security scan` prints `GAP` per kind and
 the gate fails a `security-scan` check unless the task explicitly allows the gap.
-[docs/13-security.md](docs/13-security.md).
+[content/13-security.md](content/13-security.md).
 
 Hooks enforce the fast local version of the same rules: a commit with a focused test or
 stale generated files is refused, a push with a trust score below the threshold is refused.
-[docs/12-hooks.md](docs/12-hooks.md) lists what fires where.
+[content/12-hooks.md](content/12-hooks.md) lists what fires where.
 
 ## The five tools, and what has been verified
 | tool | agent layout | how it was checked |
@@ -132,7 +132,7 @@ stale generated files is refused, a push with a trust score below the threshold 
 
 `node tools/verify.mjs` prints this matrix and prints SKIP for any check whose CLI is
 absent. The two unverified layouts are marked unverified in
-[docs/04-adapters.md](docs/04-adapters.md) rather than described as working.
+[content/04-adapters.md](content/04-adapters.md) rather than described as working.
 
 ## From your phone
 An agent run is mostly waiting. `qa-pocket` puts the terminal on your phone, so you can read
@@ -145,25 +145,25 @@ tmux new -s agent && node pocket/cli.mjs
 
 Localhost only unless you pass `--lan`, one-time pairing code, per-device tokens you can
 revoke, and one outbound webhook for turn-end and approval. [How it works, and what it does
-not protect against](docs/19-pocket.md).
+not protect against](content/19-pocket.md).
 
 ## Model-backed targets
 `qa-eval` tests a feature built on a model the way everything else is tested. A versioned
 golden set. N runs per case, with the rate reported. A rubric grader checked against a
 labelled set. Prompt and model versions in the record, and cost per case. Plus a
 degraded-prompt run that proves the eval can notice a worse prompt. `FLAKY` is never a pass,
-and `REFUSED` is separated from wrong. [docs/15-evals.md](docs/15-evals.md).
+and `REFUSED` is separated from wrong. [content/15-evals.md](content/15-evals.md).
 
 ## Evidence per test
 Every result points at its own screenshot, and a failing test points at a short video recorded
 during the run (`video: 'retain-on-failure'`, so passing tests cost nothing). `rqa evidence
 collect` indexes what exists, `rqa evidence prune` keeps it inside a rolling window, and
 anything not captured is reported as missing with a reason rather than left blank.
-[docs/14-evidence.md](docs/14-evidence.md). Each test also gets its own result file
+[content/14-evidence.md](content/14-evidence.md). Each test also gets its own result file
 (`.qa/<run>/tests/<test>.json`, schema `RoboTest QA Agents/test-result@1`) holding its assertion, the
 oracle behind it, its evidence, its verdict, its eval result and the mutations it caught. The
 run report is an index over those files, so one test can be diffed between runs and attached
-to a defect. [docs/16-test-results.md](docs/16-test-results.md).
+to a defect. [content/16-test-results.md](content/16-test-results.md).
 
 ## Integrations
 Jira, Azure DevOps, ClickUp, Linear and GitHub for the story; Xray, Zephyr, Azure Test Plans
@@ -174,7 +174,7 @@ the missing credential.
 
 Honest column: the transports are implemented and tested against a local mock server that
 answers like the vendor. Nothing here has been run against a live tenant yet, and
-`integrations check` says so every time. [docs/10-integrations.md](docs/10-integrations.md).
+`integrations check` says so every time. [content/10-integrations.md](content/10-integrations.md).
 
 ## The problem this solves
 You ask an agent for tests. It writes them, runs them, and reports green. Three days later
@@ -205,14 +205,15 @@ only want agents, use theirs. If you want to know whether the green means anythi
 this.
 
 ## Docs
-Start at [docs/README.md](docs/README.md). If you read one page, read
-[docs/05-false-green.md](docs/05-false-green.md).
+Start at [content/README.md](content/README.md). If you read one page, read
+[content/05-false-green.md](content/05-false-green.md).
 
-The same markdown builds a static site with a sidebar, in-page contents and search that runs
-in the browser. The generated HTML is committed under `site/`, so GitHub Pages serves it as it
-sits: `npm run docs` regenerates it, and CI fails if `site/` has drifted from `docs/`.
+The markdown in `content/` builds a static site with a sidebar, an on-page contents and search
+that runs in the browser. The built HTML is committed under `docs/`, and GitHub Pages publishes
+that folder from `main` with no deploy step: `npm run docs` rebuilds it, and CI fails if `docs/`
+has drifted from `content/`.
 
-How the code in this repo is written: [docs/20-code-standard.md](docs/20-code-standard.md).
+How the code in this repo is written: [content/20-code-standard.md](content/20-code-standard.md).
 
 ## Contributing
 [CONTRIBUTING.md](CONTRIBUTING.md). Change `src/`, run `npm run check`, never edit a

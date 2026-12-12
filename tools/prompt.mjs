@@ -5,7 +5,7 @@
 // command cannot drift away from the code. One line, no numbered steps: paste it into any
 // coding agent, in the repository you want tested, and it does the wiring.
 //
-//   npm run prompt      rewrite docs/_install-prompt.txt and the block in README.md
+//   npm run prompt      rewrite content/_install-prompt.txt and the block in README.md
 
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -41,7 +41,7 @@ const parts = [
 ].join(' ');
 
 const line = parts.replace(/\s+/g, ' ').trim();
-writeFileSync(join(root, 'docs', '_install-prompt.txt'), `${line}\n`);
+writeFileSync(join(root, 'content', '_install-prompt.txt'), `${line}\n`);
 
 const block = `<!-- prompt:start -->
 \`\`\`text
@@ -53,7 +53,7 @@ const readme = readFileSync(readmePath, 'utf8');
 if (/<!-- prompt:start -->[\s\S]*?<!-- prompt:end -->/.test(readme)) {
   writeFileSync(readmePath, readme.replace(/<!-- prompt:start -->[\s\S]*?<!-- prompt:end -->/, block));
 } else if (existsSync(readmePath)) {
-  console.log('prompt: README has no prompt markers yet; wrote docs/_install-prompt.txt only');
+  console.log('prompt: README has no prompt markers yet; wrote content/_install-prompt.txt only');
 }
 
 const words = line.split(/\s+/).length;

@@ -6,9 +6,9 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-// The docs site is static HTML that GitHub Pages serves as it sits in the repo. That promise
-// only holds if every page is self-contained in the same way, so these tests build the site
-// into a temporary directory and read what came out.
+// The site is static HTML that GitHub Pages publishes from docs/ with no deploy step. That
+// promise only holds if every page is self-contained in the same way, so these tests build the
+// site into a temporary directory and read what came out.
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const out = mkdtempSync(join(tmpdir(), 'rqa-site-'));
 execFileSync(process.execPath, [join(repo, 'tools/site.mjs'), '--out', out], { cwd: repo, encoding: 'utf8' });
@@ -16,10 +16,10 @@ process.on('exit', () => rmSync(out, { recursive: true, force: true }));
 
 const pages = readdirSync(out).filter((f) => f.endsWith('.html')).sort();
 const read = (f) => readFileSync(join(out, f), 'utf8');
-const docs = readdirSync(join(repo, 'docs')).filter((f) => f.endsWith('.md'));
+const sources = readdirSync(join(repo, 'content')).filter((f) => f.endsWith('.md'));
 
 test('every page is one markdown file, and nothing else', () => {
-  assert.equal(pages.length, docs.length + 1, 'one page per doc plus the landing page');
+  assert.equal(pages.length, sources.length + 1, 'one page per source plus the landing page');
   for (const page of pages) {
     const html = read(page);
     assert.ok(html.startsWith('<!doctype html>'), `${page} starts with a doctype`);
@@ -64,7 +64,7 @@ test('the sidebar lists every page, and every listed page exists', () => {
 
 test('the search index covers every page', () => {
   const index = JSON.parse(/window\.RQA_SEARCH = (\[[\s\S]*\]);/.exec(readFileSync(join(out, 'assets/search.js'), 'utf8'))[1]);
-  assert.equal(index.length, docs.length, 'one entry per doc page');
+  assert.equal(index.length, sources.length, 'one entry per source page');
   for (const entry of index) {
     assert.ok(entry.t && entry.u && entry.b.length > 40, `${entry.u} has a title, a target and body text`);
     assert.ok(existsSync(join(out, entry.u)), `${entry.u} exists`);

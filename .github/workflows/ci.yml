@@ -20,14 +20,26 @@ jobs:
       - name: Every layout matches its vendor schema
         run: node tools/verify.mjs --no-cli
 
-      - name: The code follows docs/20-code-standard.md
+      - name: The code follows content/20-code-standard.md
         run: node tools/check-code.mjs
 
-      - name: The instructions follow docs/21-instruction-style.md
+      - name: The instructions follow content/21-instruction-style.md
         run: node tools/check-instructions.mjs
 
       - name: Harness, build and audit tests
         run: node --test "tests/**/*.test.mjs"
+
+      # Pages publishes docs/ from main with no deploy step, so this is the only thing standing
+      # between a stale folder and the live site. It rebuilds and fails on any change, tracked or
+      # not: a new page shows up as an untracked file, which `git diff` alone would miss.
+      - name: The built site matches content/
+        run: |
+          node tools/site.mjs
+          if [ -n "$(git status --porcelain docs)" ]; then
+            git status --short docs
+            echo "docs/ is out of date. Run: npm run docs, then commit docs/."
+            exit 1
+          fi
 
       - name: The strong suite keeps its trust score
         run: >
@@ -42,32 +54,3 @@ jobs:
           --mutations examples/bookstore-api/mutations.json --min 0.0 --json
           > weak.json && node -e "const r=require('./weak.json');if(r.trust>0.2)process.exit(1)"
 
-  docs:
-    needs: check
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-
-      # Pages serves the folder that is committed, so the check is that it is current.
-      - name: The committed site matches docs/
-        run: |
-          node tools/site.mjs
-          git diff --exit-code -- site
-
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: site
-      - id: deploy
-        uses: actions/deploy-pages@v4

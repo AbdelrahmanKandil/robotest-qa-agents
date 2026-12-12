@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// The mechanical half of docs/20-code-standard.md: the rules a program can check, so a
+// The mechanical half of content/20-code-standard.md: the rules a program can check, so a
 // reviewer can spend their attention on the rules a program cannot.
 //
 //   node tools/check-code.mjs
@@ -149,7 +149,7 @@ const BOUNDARY = [
     .map((f) => ({ file: rel(f), lines: readFileSync(f, 'utf8').split('\n').length }))
     .filter((f) => f.lines > LINE_CAP);
   long.length
-    ? long.forEach((f) => fail('file size', `${f.file}: ${f.lines} lines, over the ${LINE_CAP} line cap. Split it, or add the reason to docs/20-code-standard.md`))
+    ? long.forEach((f) => fail('file size', `${f.file}: ${f.lines} lines, over the ${LINE_CAP} line cap. Split it, or add the reason to content/20-code-standard.md`))
     : pass('file size', `every module is under ${LINE_CAP} lines`);
 }
 

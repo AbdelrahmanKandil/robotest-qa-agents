@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // rqa - run a QA pipeline on any agent CLI and score it, or measure what a suite would
-// notice. Every command is documented in docs/11-commands.md.
+// notice. Every command is documented in content/11-commands.md.
 //
 // This file is the entry point and nothing else: it reads the flags, builds the context every
 // command needs, and dispatches. Each command group lives in harness/commands/<name>.mjs and

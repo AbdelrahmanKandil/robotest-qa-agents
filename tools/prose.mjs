@@ -72,7 +72,7 @@ function walk(dir, out = []) {
 
 const files = [
   ...TARGETS.map((f) => join(root, f)),
-  ...walk(join(root, 'docs')).filter((f) => !f.includes('/assets/')),
+  ...walk(join(root, 'content')).filter((f) => !f.includes('/assets/')),
   ...walk(join(root, 'src')),
 ].filter((f) => { try { return statSync(f).isFile(); } catch { return false; } });
 

@@ -66,9 +66,9 @@ export const RESERVED = [...PRODUCTS, ...VENDORED, ...THEIR_AGENTS, ...THEIR_SKI
 export const EXEMPT = [];
 
 const BINARY = /\.(png|jpe?g|gif|webp|avif|ico|mp4|mov|webm|woff2?|zip|gz|pdf|excalidraw)$/i;
-// site/ is generated from docs/ and src/, both of which are scanned, so reading it would only
+// docs/ is generated from content/ and src/, both of which are scanned, so reading it would only
 // report the same word twice and would fail a build that runs before `npm run docs` catches up.
-const SKIP_DIRS = new Set(['.git', 'node_modules', 'demo/frames', 'site']);
+const SKIP_DIRS = new Set(['.git', 'node_modules', 'demo/frames', 'docs']);
 
 // A hyphen and a space are the same separator, so "workflow-profiles" and "workflow profiles"
 // both match. Single words match on a word boundary, so "orbit" does not fire inside "orbital".

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// The mechanical half of docs/21-instruction-style.md. Our product is prompts, so the rules for
+// The mechanical half of content/21-instruction-style.md. Our product is prompts, so the rules for
 // writing them get the same treatment as the rules for writing code.
 //
 //   node tools/check-instructions.mjs
