@@ -1,0 +1,11 @@
+{
+  "story": {
+    "path": "examples/stories/bookstore-order/story.md",
+    "sha": "c059e716e776578f"
+  },
+  "artifacts": {
+    "cases.json": "ba7ea560682ea4e3",
+    "story.md": "c059e716e776578f"
+  },
+  "at": "2026-12-11T22:50:13.033Z"
+}

@@ -1,0 +1,17 @@
+[stub runner] replaying a recorded QA run. No model was called.
+
+qa-orchestrator> task bookstore-order: order total, stock, error paths.
+qa-planner>    6 cases, risk 9 (money), 8 (state), oracle = price list + 15%/8% rule.
+qa-author>     tests/strong.test.mjs: 8 tests, every expected value computed by hand.
+qa-runner>     $ node --test tests/strong.test.mjs
+qa-runner>     # pass 8
+qa-runner>     # fail 0
+qa-runner>     exit 0
+qa-reviewer>   0 blocking findings. No status-only assertion on a business rule.
+qa-auditor>    $ rqa audit --cwd . --suite "node --test tests/strong.test.mjs" --mutations mutations.json
+qa-auditor>    trust 1.00 (9/9 caught) - the suite is a real check
+qa-orchestrator> verdict PASS.
+
+```json
+{"agent":"qa-orchestrator","status":"done","summary":"8 tests written, suite exit 0, trust 1.00 (9/9 mutations caught)","verdict":"PASS","findings":[],"artifacts":["tests/strong.test.mjs",".qa/bookstore-order/report.md"],"next":"none"}
+```

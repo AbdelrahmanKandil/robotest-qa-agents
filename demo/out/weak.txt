@@ -1,0 +1,11 @@
+discount-threshold  SURVIVED  suite stayed green
+discount-rate       SURVIVED  suite stayed green
+tax-rate            SURVIVED  suite stayed green
+stock-write         SURVIVED  suite stayed green
+stock-guard         SURVIVED  suite stayed green
+qty-guard           SURVIVED  suite stayed green
+rounding            SURVIVED  suite stayed green
+quantity-ignored    SURVIVED  suite stayed green
+unknown-book-404    caught    suite failed (exit 1)
+
+weak: trust 0.11 (1/9 caught, 0 error) - the suite is decorative

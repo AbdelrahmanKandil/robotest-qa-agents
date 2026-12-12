@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d1117">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>qa-pocket</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="bar">
+  <button id="back" type="button" aria-label="Back to sessions" hidden>&larr;</button>
+  <strong id="title">qa-pocket</strong>
+  <span id="state" class="pill" hidden></span>
+</header>
+
+<main>
+  <section id="pair" hidden>
+    <p class="lead">Enter the code from the terminal. This device gets its own token, and it can be revoked from the terminal.</p>
+    <form id="pairform">
+      <input id="code" inputmode="text" autocomplete="one-time-code" autocapitalize="characters" placeholder="ABC123" aria-label="Pairing code">
+      <button type="submit">Pair this phone</button>
+    </form>
+    <p id="pairerr" class="err" hidden></p>
+  </section>
+
+  <section id="list">
+    <p class="lead">tmux sessions on the machine running qa-pocket. Tap one to drive it.</p>
+    <ul id="sessions"></ul>
+    <p id="empty" class="muted" hidden>No tmux sessions. Start one with <code>tmux new -s agent</code>.</p>
+  </section>
+
+  <section id="term" hidden>
+    <pre id="pane" tabindex="0" aria-label="Terminal output"></pre>
+  </section>
+</main>
+
+<div id="keys" hidden>
+  <div class="row">
+    <button data-key="Escape">esc</button>
+    <button data-key="Tab">tab</button>
+    <button data-key="C-c" class="danger">ctrl-c</button>
+    <button data-key="Up">↑</button>
+    <button data-key="Down">↓</button>
+    <button data-key="Left">←</button>
+    <button data-key="Right">→</button>
+    <button data-key="Enter" class="go">enter</button>
+  </div>
+  <div class="row type">
+    <button id="ctrl" type="button" aria-pressed="false">ctrl</button>
+    <input id="type" placeholder="type a reply" autocomplete="off" autocapitalize="sentences">
+    <button id="send" type="button">send</button>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

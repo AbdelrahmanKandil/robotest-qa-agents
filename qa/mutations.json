@@ -1,0 +1,7 @@
+{
+  "_readme": "One entry per way your product can be wrong. file is relative to the --cwd you audit, find must appear in that file, replace is the wrong version. The starter below points at qa/sample so the first run works with no edits; point it at your own code next.",
+  "mutations": [
+    { "id": "quantity-ignored", "file": "cart.mjs", "find": "l.price * l.qty", "replace": "l.price" },
+    { "id": "tax-rate", "file": "cart.mjs", "find": "export const TAX_RATE = 0.08;", "replace": "export const TAX_RATE = 0;" }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "mutations": [
+    { "id": "discount-threshold", "file": "src/orders.js", "find": "subtotal > DISCOUNT_THRESHOLD", "replace": "subtotal >= DISCOUNT_THRESHOLD" },
+    { "id": "discount-rate", "file": "src/orders.js", "find": "export const DISCOUNT_RATE = 0.15;", "replace": "export const DISCOUNT_RATE = 0.1;" },
+    { "id": "tax-rate", "file": "src/orders.js", "find": "export const TAX_RATE = 0.08;", "replace": "export const TAX_RATE = 0;" },
+    { "id": "stock-write", "file": "src/orders.js", "find": "book.stock -= line.qty;", "replace": "book.stock += 0;" },
+    { "id": "stock-guard", "file": "src/orders.js", "find": "if (qty > book.stock) {", "replace": "if (false) {" },
+    { "id": "qty-guard", "file": "src/orders.js", "find": "if (!Number.isInteger(qty) || qty <= 0) {", "replace": "if (false) {" },
+    { "id": "rounding", "file": "src/orders.js", "find": "const money = (n) => Math.round(n * 100) / 100;", "replace": "const money = (n) => n;" },
+    { "id": "quantity-ignored", "file": "src/orders.js", "find": "lineTotal: money(book.price * qty)", "replace": "lineTotal: money(book.price)" },
+    { "id": "unknown-book-404", "file": "src/orders.js", "find": "if (!book) throw new ApiError(404, 'BOOK_NOT_FOUND', `no book with id ${sku}`);", "replace": "if (!book) throw new ApiError(200, 'BOOK_NOT_FOUND', 'ignored');" }
+  ]
+}

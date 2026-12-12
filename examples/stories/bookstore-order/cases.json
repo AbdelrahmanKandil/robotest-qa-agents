@@ -1,0 +1,14 @@
+{
+  "story": "PROJ-42",
+  "cases": [
+    {"id": "T-ORD-001", "ac": "AC1", "level": "api", "given": "2 x B1 at 12.50", "when": "POST /orders", "then": "subtotal 25.00, discount 3.75", "oracle": "price list + 15% rule", "risk": 9, "est_min": 15},
+    {"id": "T-ORD-002", "ac": "AC1", "level": "api", "given": "2 x B3 at 10.00 (subtotal exactly 20.00)", "when": "POST /orders", "then": "discount is 0", "oracle": "boundary rule: above 20.00", "risk": 9, "est_min": 10},
+    {"id": "T-ORD-003", "ac": "AC2", "level": "api", "given": "2 x B1", "when": "POST /orders", "then": "tax 1.70, total 22.95", "oracle": "hand computation", "risk": 9, "est_min": 10},
+    {"id": "T-ORD-004", "ac": "AC2", "level": "api", "given": "3 x B1 (37.50)", "when": "POST /orders", "then": "discount 5.63 and total 34.42", "oracle": "round half up, hand computation", "risk": 7, "est_min": 10},
+    {"id": "T-ORD-005", "ac": "AC3", "level": "api", "given": "B1 has stock 5", "when": "order 2 x B1", "then": "GET /books/B1 reports stock 3", "oracle": "the stock field read after the write", "risk": 8, "est_min": 10},
+    {"id": "T-ORD-006", "ac": "AC4", "level": "api", "given": "B1 has stock 5", "when": "order 6 x B1", "then": "409 OUT_OF_STOCK and stock unchanged", "oracle": "the rule in AC4", "risk": 8, "est_min": 10},
+    {"id": "T-ORD-007", "ac": "AC4", "level": "api", "given": "a quantity of 0", "when": "POST /orders", "then": "400 BAD_QUANTITY", "oracle": "engineering comment 2026-12-11", "risk": 5, "est_min": 5},
+    {"id": "T-ORD-008", "ac": "AC1", "level": "api", "given": "an unknown sku", "when": "POST /orders", "then": "404 BOOK_NOT_FOUND", "oracle": "the catalogue", "risk": 4, "est_min": 5},
+    {"id": "T-ORD-009", "ac": "AC1", "level": "api", "given": "qty 2 of one book", "when": "POST /orders", "then": "lineTotal is 25.00, not 12.50", "oracle": "unit price x quantity", "risk": 6, "est_min": 5}
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "bookstore-order",
+  "title": "Order total, stock and error paths",
+  "agent": "qa-orchestrator",
+  "prompt": "Run a QA pass over the order endpoint in this repository. The change adds a discount above 20.00, 8% tax, stock decrement and three error paths. Plan the cases, write the tests that assert the money values, run them, triage any failure, then audit the suite so the green means something. Report the verdict.",
+  "checks": [
+    {
+      "id": "story-current",
+      "type": "story-current",
+      "artifacts": "examples/stories/bookstore-order"
+    },
+    {
+      "id": "cases-reviewed",
+      "type": "review-recorded",
+      "artifact": "examples/stories/bookstore-order/cases.json",
+      "kind": "artifact"
+    },
+    {
+      "id": "tests-written",
+      "type": "file-exists",
+      "path": "tests/strong.test.mjs"
+    },
+    {
+      "id": "suite-green",
+      "type": "command",
+      "cmd": "node --test tests/strong.test.mjs",
+      "expectExit": 0,
+      "weight": 2
+    },
+    {
+      "id": "suite-output",
+      "type": "output-contains",
+      "value": "# pass 8"
+    },
+    {
+      "id": "no-stray-artifacts",
+      "type": "file-absent",
+      "path": "tests/weak.test.mjs.bak"
+    },
+    {
+      "id": "trust",
+      "type": "trust-score",
+      "suite": "node --test tests/strong.test.mjs",
+      "mutations": "mutations.json",
+      "min": 0.9,
+      "weight": 3
+    },
+    {
+      "id": "verdict",
+      "type": "verdict-status",
+      "value": "done"
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "name": "robotest-qa-agents",
+  "repository": {
+    "owner": "AbdelrahmanKandil",
+    "name": "robotest-qa-agents"
+  },
+  "targets": [
+    "claude",
+    "codex",
+    "cursor",
+    "antigravity",
+    "opencode"
+  ],
+  "trustThreshold": 0.9,
+  "models": {
+    "claude": {
+      "fast": "haiku",
+      "standard": "sonnet",
+      "deep": "opus"
+    },
+    "codex": {
+      "fast": {
+        "model": "gpt-6-luna",
+        "effort": "low"
+      },
+      "standard": {
+        "model": "gpt-6.2-sol",
+        "effort": "medium"
+      },
+      "deep": {
+        "model": "gpt-6.3-astra",
+        "effort": "high"
+      }
+    },
+    "cursor": {
+      "fast": "inherit",
+      "standard": "inherit",
+      "deep": "inherit"
+    },
+    "antigravity": {
+      "fast": "flash",
+      "standard": "pro",
+      "deep": "pro"
+    },
+    "opencode": {
+      "fast": null,
+      "standard": null,
+      "deep": null
+    }
+  },
+  "paths": {
+    "agents": "src/agents",
+    "skills": "src/skills",
+    "instructions": "src/instructions"
+  },
+  "frameworks": [
+    "playwright",
+    "selenium",
+    "cypress",
+    "appium",
+    "api"
+  ],
+  "integrations": {
+    "tracker": {
+      "provider": null,
+      "note": "jira | azure-devops | clickup | linear | github",
+      "browser": {
+        "enabled": false,
+        "url": null,
+        "note": "last resort: MCP, then API, then the tracker UI via Playwright. Off by default."
+      }
+    },
+    "testManagement": {
+      "provider": null,
+      "note": "xray | zephyr | azure-test-plans | clickup",
+      "browser": {
+        "enabled": false,
+        "url": null,
+        "note": "last resort: MCP, then API, then the tracker UI via Playwright. Off by default."
+      }
+    },
+    "chat": {
+      "provider": null,
+      "note": "slack | teams"
+    },
+    "git": {
+      "provider": "github",
+      "repo": null
+    },
+    "design": {
+      "provider": "figma"
+    }
+  },
+  "hooks": {
+    "git": true,
+    "claude": true,
+    "antigravity": true,
+    "codexNotify": true
+  }
+}

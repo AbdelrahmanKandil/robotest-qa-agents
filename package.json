@@ -1,0 +1,52 @@
+{
+  "name": "robotest-qa-agents",
+  "version": "0.1.0",
+  "description": "A drop-in QA agent team with an orchestrator, a scoring harness and a false-green audit. One source, five agent CLIs.",
+  "author": "Abdelrahman Kandil",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AbdelrahmanKandil/robotest-qa-agents.git"
+  },
+  "bugs": {
+    "url": "https://github.com/AbdelrahmanKandil/robotest-qa-agents/issues"
+  },
+  "homepage": "https://github.com/AbdelrahmanKandil/robotest-qa-agents#readme",
+  "type": "module",
+  "bin": {
+    "rqa": "harness/cli.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "harness",
+    "tools",
+    "src",
+    "docs",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "skills.json",
+    "qa.config.json"
+  ],
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "verify": "node tools/verify.mjs",
+    "code": "node tools/check-code.mjs",
+    "prose": "node tools/prose.mjs",
+    "instructions": "node tools/check-instructions.mjs",
+    "test": "node --test \"tests/**/*.test.mjs\"",
+    "demo:audit": "node harness/cli.mjs audit --cwd examples/bookstore-api --suite \"node --test tests/weak.test.mjs\" --mutations examples/bookstore-api/mutations.json --min 0 --label weak",
+    "demo:audit:strong": "node harness/cli.mjs audit --cwd examples/bookstore-api --suite \"node --test tests/strong.test.mjs\" --mutations examples/bookstore-api/mutations.json --min 0 --label strong",
+    "demo:run": "node harness/cli.mjs run --tool stub --task examples/tasks/bookstore-order.json --cwd examples/bookstore-api --stub examples/tasks/bookstore-order.transcript.txt",
+    "check": "npm run build && npm run verify && npm run code && npm run instructions && npm run prose && npm test && npm run docs",
+    "demo:video": "node harness/cli.mjs audit --cwd examples/bookstore-api --suite \"node --test tests/weak.test.mjs\" --mutations examples/bookstore-api/mutations.json --min 0 --label weak > demo/out/weak.txt; node harness/cli.mjs audit --cwd examples/bookstore-api --suite \"node --test tests/strong.test.mjs\" --mutations examples/bookstore-api/mutations.json --min 0 --label strong > demo/out/strong.txt; python3 demo/render.py",
+    "docs": "node tools/site.mjs",
+    "badges": "node tools/badges.mjs",
+    "brand": "node tools/brand.mjs",
+    "brand:png": "node tools/brand-png.mjs",
+    "diagrams": "node tools/diagrams.mjs",
+    "prompt": "node tools/prompt.mjs",
+    "demo:starter": "node harness/cli.mjs audit --cwd qa/sample --suite \"node --test cart.test.mjs\" --mutations qa/mutations.json --min 0 --label starter"
+  }
+}

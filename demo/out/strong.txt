@@ -1,0 +1,11 @@
+discount-threshold  caught    suite failed (exit 1)
+discount-rate       caught    suite failed (exit 1)
+tax-rate            caught    suite failed (exit 1)
+stock-write         caught    suite failed (exit 1)
+stock-guard         caught    suite failed (exit 1)
+qty-guard           caught    suite failed (exit 1)
+rounding            caught    suite failed (exit 1)
+quantity-ignored    caught    suite failed (exit 1)
+unknown-book-404    caught    suite failed (exit 1)
+
+strong: trust 1.00 (9/9 caught, 0 error) - the suite is a real check
