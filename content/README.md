@@ -3,6 +3,9 @@
 Read in this order if you are new; jump straight to 03 and 05 if you are here for the
 harness.
 
+Published at [abdelrahmankandil.github.io/robotest-qa-agents](https://abdelrahmankandil.github.io/robotest-qa-agents/):
+the same pages, with a sidebar, an on-page contents and search.
+
 These files are the source. `npm run docs` builds them into static HTML in `docs/`, which is
 committed, and GitHub Pages publishes that folder from `main` with no deploy step. CI fails if
 `docs/` has drifted from `content/`. The markdown itself is never published.

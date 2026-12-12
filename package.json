@@ -11,7 +11,7 @@
   "bugs": {
     "url": "https://github.com/AbdelrahmanKandil/robotest-qa-agents/issues"
   },
-  "homepage": "https://github.com/AbdelrahmanKandil/robotest-qa-agents#readme",
+  "homepage": "https://abdelrahmankandil.github.io/robotest-qa-agents/",
   "type": "module",
   "bin": {
     "rqa": "harness/cli.mjs"

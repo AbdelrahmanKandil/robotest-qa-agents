@@ -12,6 +12,8 @@ A QA team for AI coding agents, and an audit that decides whether its tests can 
 
 One source, five tool layouts: Claude Code, Codex, Cursor, Antigravity, OpenCode.
 
+**[Docs: abdelrahmankandil.github.io/robotest-qa-agents](https://abdelrahmankandil.github.io/robotest-qa-agents/)** is the full reference, with search. This README is the short version.
+
 ## Install
 
 Paste this into Claude Code, Codex, Cursor, Antigravity or OpenCode, from inside the repository
@@ -70,8 +72,6 @@ node harness/cli.mjs audit --cwd . --suite "npm test" --mutations qa/mutations.j
 node harness/cli.mjs run   --task qa/tasks/order.json --tool claude
 node harness/cli.mjs report --run .qa/<run>
 ```
-
-Every command, with flags and exit codes: [content/11-commands.md](content/11-commands.md).
 
 Every command, with flags and exit codes: [content/11-commands.md](content/11-commands.md).
 
@@ -205,13 +205,15 @@ only want agents, use theirs. If you want to know whether the green means anythi
 this.
 
 ## Docs
+The published site is [abdelrahmankandil.github.io/robotest-qa-agents](https://abdelrahmankandil.github.io/robotest-qa-agents/):
+every page with a sidebar, an on-page contents and search that runs in the browser.
+
 Start at [content/README.md](content/README.md). If you read one page, read
 [content/05-false-green.md](content/05-false-green.md).
 
-The markdown in `content/` builds a static site with a sidebar, an on-page contents and search
-that runs in the browser. The built HTML is committed under `docs/`, and GitHub Pages publishes
-that folder from `main` with no deploy step: `npm run docs` rebuilds it, and CI fails if `docs/`
-has drifted from `content/`.
+The markdown in `content/` is the source. `npm run docs` builds it into the HTML committed under
+`docs/`, and GitHub Pages publishes that folder from `main` with no deploy step. CI fails if
+`docs/` has drifted from `content/`. Edit the markdown in `content/`, never the HTML in `docs/`.
 
 How the code in this repo is written: [content/20-code-standard.md](content/20-code-standard.md).
 
@@ -221,6 +223,9 @@ generated file.
 
 ## License
 MIT.
+
+The two pixel fonts the docs site ships are under the SIL Open Font License 1.1, with their
+full text beside them and an entry in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ---
 

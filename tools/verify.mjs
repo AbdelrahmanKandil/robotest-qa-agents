@@ -264,6 +264,33 @@ ok('parity', 'skills', 'claude and .agents copies identical');
     : ok('repo', 'brand rasters', `${present.length} PNGs, every one generated from an SVG and registered in sizes.json`);
 }
 
+// ---------- the site fonts are present, declared and published ----------
+// The site has to render with no network, so both pixel faces are self-hosted. A font that
+// quietly disappears falls back to the system sans and the design stops being the design, and
+// no other check would notice.
+{
+  const dir = join(root, 'tools/site/fonts');
+  const wanted = ['press-start-2p.woff2', 'vt323.woff2'];
+  const css = read(join(root, 'tools/site/site.css'));
+  const noticesFile = join(root, 'THIRD_PARTY_NOTICES.md');
+  const notices = existsSync(noticesFile) ? read(noticesFile) : '';
+  const offenders = [];
+  for (const f of wanted) {
+    if (!existsSync(join(dir, f))) offenders.push(`${f} is missing from tools/site/fonts`);
+    if (!css.includes(`fonts/${f}`)) offenders.push(`${f} is not declared in tools/site/site.css`);
+    if (!existsSync(join(root, 'docs/assets/fonts', f))) offenders.push(`${f} did not reach docs/assets/fonts`);
+    if (!notices.includes(f)) offenders.push(`${f} has no entry in THIRD_PARTY_NOTICES.md`);
+  }
+  for (const f of readdirSync(dir).filter((n) => n.endsWith('.woff2') && !wanted.includes(n))) {
+    offenders.push(`${f} is in tools/site/fonts and no check covers it`);
+  }
+  const licences = readdirSync(dir).filter((n) => /^OFL-.*\.txt$/.test(n));
+  if (licences.length !== wanted.length) offenders.push(`${licences.length} licence files for ${wanted.length} fonts`);
+  offenders.length
+    ? offenders.forEach((o) => bad('repo', 'site fonts', o))
+    : ok('repo', 'site fonts', `${wanted.length} woff2 faces, declared in the stylesheet, published to docs/assets/fonts, each with its OFL text and an entry in THIRD_PARTY_NOTICES.md`);
+}
+
 // ---------- README badges ----------
 {
   const b = syncBadges(root, config, { check: true });
